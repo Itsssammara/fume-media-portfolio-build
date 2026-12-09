@@ -48,7 +48,7 @@ section{position:relative;padding:80px 22px;overflow:hidden}
 .tick{background:var(--coral);color:#fff;overflow:hidden;white-space:nowrap;padding:14px 0;font:700 12px/1.2 Jost,system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase}
 .tick-track{display:flex;width:max-content;animation:slide 26s linear infinite}
 .tick-group{display:flex;align-items:center;justify-content:space-between;gap:clamp(22px,3vw,48px);min-width:100vw;padding:0 24px;box-sizing:border-box;flex:0 0 auto}
-.tick-item{display:inline-flex;align-items:center;gap:clamp(12px,1.5vw,20px)}
+.tick-token{flex:0 0 auto}
 .tick-dot{font-size:12px;line-height:1;letter-spacing:0}
 @keyframes slide{to{transform:translateX(-50%)}}
 @media (prefers-reduced-motion:reduce){.tick-track{animation:none}}
@@ -156,7 +156,7 @@ html{scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))}
 <a class="brand" href="#home" aria-label="Fume Media home"><img class="brand-logo" src="/fume-media-logo.jpg" alt="Fume Media"></a>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-navigation"><span>MENU</span><span class="menu-icon" aria-hidden="true"><i></i><i></i><i></i></span></button>
 <div class="site-links" id="primary-navigation">
-<a class="nav-link is-current" href="#home" aria-current="page">HOME</a>
+<a class="nav-link" href="#home">HOME</a>
 <a class="nav-link" href="#about">ABOUT</a>
 <a class="nav-link" href="#services">SERVICES <span class="nav-caret" aria-hidden="true"></span></a>
 <a class="nav-link" href="#work">CLIENTS</a>
@@ -174,7 +174,7 @@ html{scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))}
 <a class="btn" href="#book" style="bottom:-6px;right:50%;transform:translateX(50%);white-space:nowrap">Let’s chat</a>
 </div></div></header>
 
-<div class="tick" aria-hidden="true"><div class="tick-track"><div class="tick-group"><span class="tick-item">Social<span class="tick-dot">·</span></span><span class="tick-item">Meta ads<span class="tick-dot">·</span></span><span class="tick-item">Content<span class="tick-dot">·</span></span><span class="tick-item">Design<span class="tick-dot">·</span></span><span class="tick-item">Direction<span class="tick-dot">·</span></span><span class="tick-item">Storytelling<span class="tick-dot">·</span></span><span class="tick-item">Strategy-led<span class="tick-dot">·</span></span></div><div class="tick-group"><span class="tick-item">Social<span class="tick-dot">·</span></span><span class="tick-item">Meta ads<span class="tick-dot">·</span></span><span class="tick-item">Content<span class="tick-dot">·</span></span><span class="tick-item">Design<span class="tick-dot">·</span></span><span class="tick-item">Direction<span class="tick-dot">·</span></span><span class="tick-item">Storytelling<span class="tick-dot">·</span></span><span class="tick-item">Strategy-led<span class="tick-dot">·</span></span></div></div></div>
+<div class="tick" aria-hidden="true"><div class="tick-track"><div class="tick-group"><span class="tick-token">Social</span><span class="tick-token tick-dot">·</span><span class="tick-token">Meta ads</span><span class="tick-token tick-dot">·</span><span class="tick-token">Content</span><span class="tick-token tick-dot">·</span><span class="tick-token">Design</span><span class="tick-token tick-dot">·</span><span class="tick-token">Direction</span><span class="tick-token tick-dot">·</span><span class="tick-token">Storytelling</span><span class="tick-token tick-dot">·</span><span class="tick-token">Strategy-led</span><span class="tick-token tick-dot">·</span></div><div class="tick-group"><span class="tick-token">Social</span><span class="tick-token tick-dot">·</span><span class="tick-token">Meta ads</span><span class="tick-token tick-dot">·</span><span class="tick-token">Content</span><span class="tick-token tick-dot">·</span><span class="tick-token">Design</span><span class="tick-token tick-dot">·</span><span class="tick-token">Direction</span><span class="tick-token tick-dot">·</span><span class="tick-token">Storytelling</span><span class="tick-token tick-dot">·</span><span class="tick-token">Strategy-led</span><span class="tick-token tick-dot">·</span></div></div></div>
 
 <section class="who" id="about"><div class="in">
 <div>
@@ -242,6 +242,6 @@ html{scroll-padding-top:calc(68px + env(safe-area-inset-top,0px))}
 <script>
 document.querySelectorAll('video').forEach(function(v){v.addEventListener('loadeddata',function(){var e=v.parentNode.querySelector('em');if(e)e.style.display='none'})});
 var tabs=document.querySelectorAll('.folder [role=tab]');tabs.forEach(function(t){t.addEventListener('click',function(){tabs.forEach(function(x){var on=x===t;x.setAttribute('aria-selected',on);document.getElementById(x.getAttribute('aria-controls')).hidden=!on})})});
-var siteNav=document.querySelector('.site-nav');var menuToggle=siteNav.querySelector('.menu-toggle');var siteLinks=siteNav.querySelector('.site-links');function setMenuOpen(open){siteNav.classList.toggle('menu-open',open);menuToggle.setAttribute('aria-expanded',String(open))}menuToggle.addEventListener('click',function(){setMenuOpen(menuToggle.getAttribute('aria-expanded')!=='true')});siteLinks.addEventListener('click',function(event){if(event.target.closest('a'))setMenuOpen(false)});document.addEventListener('keydown',function(event){if(event.key==='Escape')setMenuOpen(false)});window.addEventListener('resize',function(){if(window.innerWidth>760)setMenuOpen(false)});
+var siteNav=document.querySelector('.site-nav');var menuToggle=siteNav.querySelector('.menu-toggle');var siteLinks=siteNav.querySelector('.site-links');function setMenuOpen(open){siteNav.classList.toggle('menu-open',open);menuToggle.setAttribute('aria-expanded',String(open))}menuToggle.addEventListener('click',function(){setMenuOpen(menuToggle.getAttribute('aria-expanded')!=='true')});siteLinks.addEventListener('click',function(event){var link=event.target.closest('.nav-link');if(link){siteLinks.querySelectorAll('.nav-link').forEach(function(item){var selected=item===link;item.classList.toggle('is-current',selected);if(selected)item.setAttribute('aria-current','location');else item.removeAttribute('aria-current')});setMenuOpen(false)}});document.addEventListener('keydown',function(event){if(event.key==='Escape')setMenuOpen(false)});window.addEventListener('resize',function(){if(window.innerWidth>760)setMenuOpen(false)});
 </script>
 </body></html>
